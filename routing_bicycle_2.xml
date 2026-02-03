@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<osmand_routing_config defaultProfile="旅行车_2">
+	<attribute name="heuristicCoefficient" value="" />
+	<attribute name="zoomToLoadTiles" value="16" />
+	<attribute name="memoryLimitInMB" value="300" />
+	<attribute name="nativeMemoryLimitInMB" value="300" />
+	<attribute name="planRoadDirection" value="0" />
+	<attribute name="recalculateDistanceHelp" value="300" />
+
+	<routingProfile name="旅行车_2" baseProfile="旅行车_2" restrictionsAware="true"
+		minDefaultSpeed="12" defaultSpeed="20" maxDefaultSpeed="45"
+		leftTurn="0" rightTurn="0" followSpeedLimitations="false" onewayAware="true"
+		heuristicCoefficient="1.4">
+		<parameter id="avoid_traffic_signals" name="少等灯" description="少等灯" type="boolean" />
+		<parameter id="enable_motorroads" name="使用快速路专用道" description="使用快速路专用道" type="boolean" />
+		<parameter id="enable_paths" name="使用小径" description="使用小径" type="boolean" />
+		<parameter id="enable_bridleways" name="使用马道" description="使用马道" type="boolean" />
+		<parameter id="avoid_unpaved" name="避开未铺装道路" description="避开未铺装道路" type="boolean" />
+		<parameter id="avoid_ferries" name="避开轮渡" description="避开轮渡" type="boolean" />
+		<parameter id="avoid_stairs" name="避开阶梯" description="避开阶梯" type="boolean" />
+		<parameter id="avoid_borders" name="避开跨境道路" description="避开跨境道路" type="boolean" />
+		<parameter id="weight_on_bicycle_paths" name="自行车道优先级" description="自行车道优先级" type="numeric"
+			values="0,0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0"
+			valueDescriptions="0,0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0"
+			default="1.6"/>
+
+		<way attribute="access">
+			<select value="-1" t="osmand_change" v="delete" />
+
+			<select value="-1" t="route" v="ferry">
+				<if param="avoid_ferries" />
+			</select>
+			<select value="-1" t="highway" v="steps">
+				<if param="avoid_stairs" />
+			</select>
+
+			<select value="-1" t="bicycle" v="no" />
+			<select value="1" t="bicycle" v="yes" />
+			<select value="1" t="bicycle" v="permissive" />
+			<select value="1" t="bicycle" v="designated" />
+			<select value="1" t="bicycle" v="destination" />
+			<select value="1" t="bicycle" v="official" />
+			<select value="1" t="bicycle" v="use_sidepath" />
+			<select value="1" t="bicycle" v="dismount" />
+
+			<select value="-1" t="vehicle" v="no" />
+			<select value="1" t="vehicle" v="agricultural" />
+			<select value="1" t="vehicle" v="forestry" />
+			<select value="1" t="vehicle" v="yes" />
+			<select value="1" t="vehicle" v="permissive" />
+			<select value="1" t="vehicle" v="designated" />
+			<select value="1" t="vehicle" v="destination" />
+
+			<select value="-1" t="access" v="no" />
+			<select value="1" t="access" v="agricultural" />
+			<select value="1" t="access" v="forestry" />
+			<select value="1" t="access" v="yes" />
+			<select value="1" t="access" v="permissive" />
+
+			<select value="-1" t="crossing" v="no" />
+
+			<select value="-1" t="highway" v="motorway" />
+			<select value="-1" t="highway" v="motorway_link" />
+			<select value="-1" t="highway" v="construction" />
+			<select value="1" t="motorroad" v="yes">
+				<if param="enable_motorroads" />
+			</select>
+			<select value="-1" t="motorroad" v="yes" />
+			<select value="1" t="highway" v="trunk" />
+			<select value="1" t="highway" v="trunk_link" />
+			<select value="1" t="highway" v="primary" />
+			<select value="1" t="highway" v="primary_link" />
+			<select value="1" t="highway" v="secondary" />
+			<select value="1" t="highway" v="secondary_link" />
+			<select value="1" t="highway" v="tertiary" />
+			<select value="1" t="highway" v="tertiary_link" />
+			<select value="1" t="highway" v="road" />
+			<select value="1" t="highway" v="residential" />
+			<select value="1" t="highway" v="cycleway" />
+			<select value="1" t="highway" v="unclassified" />
+			<select value="1" t="highway" v="service" />
+			<select value="1" t="highway" v="track" />
+			<select value="1" t="highway" v="path">
+				<if param="enable_paths" />
+			</select>
+			<select value="-1" t="highway" v="path" />
+			<select value="1" t="highway" v="living_street" />
+			<select value="1" t="highway" v="pedestrian" />
+			<select value="1" t="highway" v="footway" />
+			<select value="1" t="highway" v="byway" />
+			<select value="1" t="highway" v="platform" />
+			<select value="1" t="highway" v="services" />
+			<select value="1" t="highway" v="bridleway">
+				<if param="enable_bridleways" />
+			</select>
+			<select value="-1" t="highway" v="bridleway" />
+			<select value="1" t="highway" v="steps" />
+			<select value="1" t="route" v="ferry" />
+			<select value="-1" />
+		</way>
+
+		<way attribute="oneway">
+			<select value="0" t="cycleway" v="opposite_lane" />
+			<select value="0" t="cycleway" v="opposite_track" />
+			<select value="0" t="cycleway" v="opposite_share_busway" />
+			<select value="0" t="cycleway" v="opposite" />
+			<select value="0" t="oneway:bicycle" v="no" />
+			<select value="1" t="oneway:bicycle" v="yes" />
+			<select value="1" t="oneway" v="yes" />
+			<select value="1" t="oneway" v="1" />
+			<select value="-1" t="oneway" v="-1" />
+			<select value="1" t="roundabout" v="yes" />
+			<select value="1" t="junction" v="roundabout" />
+		</way>
+
+		<way attribute="speed" type="speed">
+			<select value="3" t="highway" v="steps" />
+			<select value="8" t="route" v="ferry" />
+			<select value="4" t="bicycle" v="dismount" />
+			<select value="16" t="highway" v="trunk" />
+			<select value="16" t="highway" v="trunk_link" />
+
+			<select value="16" t="highway" v="primary" />
+			<select value="16" t="highway" v="primary_link" />
+			<select value="16" t="highway" v="secondary" />
+			<select value="16" t="highway" v="secondary_link" />
+			<select value="14" t="highway" v="tertiary" />
+			<select value="14" t="highway" v="tertiary_link" />
+
+			<if param="avoid_traffic_signals">
+				<select value="22" t="highway" v="primary" />
+				<select value="18" t="highway" v="primary_link" />
+				<select value="22" t="highway" v="secondary" />
+				<select value="18" t="highway" v="secondary_link" />
+				<select value="20" t="highway" v="tertiary" />
+				<select value="16" t="highway" v="tertiary_link" />
+			</if>
+
+			<!-- <ifnot param="avoid_traffic_signals"> -->
+			<!-- </ifnot> -->
+
+			<select value="20" t="highway" v="road" />
+			<select value="18" t="highway" v="residential" />
+			<select value="24" t="highway" v="cycleway" />
+			<select value="20" t="highway" v="unclassified" />
+			<select value="16" t="highway" v="service" />
+			<select value="14" t="highway" v="track" />
+			<select value="10" t="highway" v="path" />
+			<select value="16" t="highway" v="living_street" />
+			<select value="8" t="highway" v="pedestrian" />
+			<select value="10" t="highway" v="footway" />
+			<select value="10" t="highway" v="byway" />
+			<select value="4" t="highway" v="platform" />
+			<select value="4" t="highway" v="services" />
+			<select value="8" t="highway" v="bridleway" />
+			<select value="16" />
+		</way>
+
+		<way attribute="priority">
+			<select value="0.1" t="bicycle" v="private" />
+			<select value="0.2" t="bicycle" v="destination" />
+			<select value="0.1" t="access" v="private" />
+			<select value="0.1" t="indoor" v="yes" />
+			<select value="0.1" t="barrier" v="debris" />
+			<select value="0.3" t="bicycle" v="use_sidepath" />
+
+			<if param="avoid_unpaved">
+				<select value="0.4" t="tracktype" v="grade2" />
+				<select value="0.1" t="tracktype" v="grade3" />
+				<select value="0.1" t="tracktype" v="grade4" />
+				<select value="0.1" t="tracktype" v="grade5" />
+				<select value="0.1" t="surface" v="unpaved" />
+				<select value="0.4" t="surface" v="compacted" />
+				<select value="0.1" t="surface" v="dirt" />
+				<select value="0.1" t="surface" v="earth" />
+				<select value="0.1" t="surface" v="gravel" />
+				<select value="0.4" t="surface" v="fine_gravel" />
+				<select value="0.1" t="surface" v="grass" />
+				<select value="0.1" t="surface" v="ground" />
+				<select value="0.1" t="surface" v="mud" />
+				<select value="0.1" t="surface" v="pebblestone" />
+				<select value="0.1" t="surface" v="sand" />
+				<select value="0.6" t="surface" v="wood" />
+			</if>
+
+			<select value="0.8" t="cycleway" v="sidepath" />
+			<select value="0.45" t="footway" v="sidewalk" />
+			<select value="1.3" t="tracktype" v="grade1" />
+			<select value="1.15" t="tracktype" v="grade2" />
+			<select value="1.0" t="tracktype" v="grade3" />
+			<select value="0.7" t="tracktype" v="grade4" />
+			<select value="0.5" t="tracktype" v="grade5" />
+			<select value="0.65" t="surface" v="cobblestone" />
+			<select value="1.1" t="cycleway" v="lane" />
+			<select value="1.1" t="cycleway" v="opposite_lane" />
+			<select value="0.9" t="cycleway" v="share_busway" />
+			<select value="1.2" t="cycleway" v="track" />
+			<select value="1.2" t="cycleway" v="opposite_track" />
+			<select value="0.8" t="cycleway" v="shared" />
+			<select value="0.8" t="cycleway" v="shared_lane" />
+			<select value="1.0" t="bridge" v="yes" />
+			<select value="0.9" t="highway" v="primary" />
+			<select value="0.9" t="highway" v="secondary" />
+			<select value="0.9" t="highway" v="tertiary" />
+			<select value="0.9" t="highway" v="residential" />
+			<select value="0.9" t="surface" v="asphalt" />
+			<select value="0.9" t="surface" v="paved" />
+			<select value="0.9" t="surface" v="concrete" />
+			<select value="0.9" t="surface" v="paving_stones" />
+			<select value=":weight_on_bicycle_paths" t="highway" v="cycleway" />
+			<select value=":weight_on_bicycle_paths" t="bicycle" v="official" />
+			<select value=":weight_on_bicycle_paths" t="bicycle" v="designated" />
+			<!-- <select value="1.8" t="highway" v="cycleway" />
+			<select value="1.8" t="bicycle" v="official" />
+			<select value="1.8" t="bicycle" v="designated" /> -->
+			<select value="1.2" t="bicycle" v="yes" />
+			<select value="0.9" t="surface" v="gravel" />
+			<select value="0.8" t="surface" v="unpaved" />
+			<select value="0.75" t="surface" v="dirt" />
+			<select value="0.75" t="surface" v="sand" />
+			<select value="0.75" t="surface" v="earth" />
+			<select value="0.75" t="surface" v="grass" />
+			<select value="0.75" t="surface" v="ground" />
+			<select value="0.5" t="surface" v="mud" />
+			<select value="1.0" t="surface" v="compacted" />
+			<select value="1.0" t="surface" v="fine_gravel" />
+			<select value="1.0" t="surface" v="wood" />
+			<if param="avoid_unpaved">
+				<select value="0.5" t="highway" v="footway" />
+				<select value="0.6" t="highway" v="track" />
+				<select value="0.5" t="highway" v="path" />
+			</if>
+			<select value="0.8" t="highway" v="footway" />
+			<select value="1.0" t="highway" v="unclassified" />
+			<select value="1.0" t="highway" v="road" />
+			<select value="0.8" t="highway" v="service" />
+			<select value="1.0" t="highway" v="track" />
+			<select value="0.9" t="highway" v="path" />
+			<select value="1.0" t="highway" v="trunk" />
+			<select value="1.0" t="highway" v="trunk_link" />
+
+			<select value="0.5" t="smoothness" v="very_bad" />
+			<select value="0.4" t="smoothness" v="horrible" />
+			<select value="0.3" t="smoothness" v="very_horrible" />
+			<select value="0.2" t="smoothness" v="impassable" />
+
+		</way>
+
+		<point attribute="obstacle">
+			<if param="avoid_borders">
+				<select value="-1" t="barrier" v="border_control" />
+			</if>
+
+			<if param="avoid_traffic_signals">
+				<select value="40" t="crossing" v="traffic_signals" />
+				<select value="50" t="crossing" v="island;traffic_signals" />
+				<select value="40" t="highway" v="traffic_signals" />
+			</if>
+
+			<select value="18" t="crossing" v="traffic_signals" />
+			<select value="30" t="crossing" v="island;traffic_signals" />
+			<select value="18" t="highway" v="traffic_signals" />
+			<select value="10" t="crossing" v="unmarked" />
+			<select value="6" t="crossing" v="uncontrolled" />
+			<select value="50" t="highway" v="steps" />
+			<select value="8" t="bicycle" v="dismount" />
+			<select value="1200" t="route" v="ferry" />
+			<select value="30" t="highway" v="ford" />
+			<select value="8" t="barrier" />
+			<select value="8" t="highway" v="stop" />
+			<select value="6" t="highway" v="give_way" />
+			<select value="30" t="ford" />
+			<select value="25" t="railway" v="crossing" />
+			<select value="25" t="railway" v="level_crossing" />
+
+			<select value="-1" t="bicycle" v="no" />
+			<select value="-1" t="vehicle" v="no" />
+			<select value="-1" t="access" v="no" />
+			<select value="-1" t="crossing" v="no" />
+
+			<select value="0" />
+		</point>
+	</routingProfile>
+
+</osmand_routing_config>
